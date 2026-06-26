@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AYUVA × Waleed — Offer Structures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --sand: oklch(97% 0.012 95);
+    --sand-deep: oklch(94% 0.018 92);
+    --paper: oklch(99% 0.006 95);
+    --ink: oklch(26% 0.02 145);
+    --ink-soft: oklch(44% 0.02 145);
+    --ink-faint: oklch(60% 0.015 130);
+    --bamboo: oklch(52% 0.11 150);
+    --bamboo-deep: oklch(38% 0.09 152);
+    --bamboo-soft: oklch(88% 0.06 145);
+    --clay: oklch(64% 0.12 55);
+    --gold: oklch(74% 0.11 85);
+    --line: oklch(88% 0.015 120);
+    --p1: oklch(62% 0.045 150);
+    --p2: oklch(38% 0.09 152);
+    --p3: oklch(64% 0.12 55);
+    --shadow: 0 1px 2px oklch(40% 0.03 145 / 0.04), 0 8px 30px oklch(40% 0.03 145 / 0.07);
+    --shadow-lift: 0 2px 6px oklch(40% 0.03 145 / 0.06), 0 24px 60px oklch(40% 0.05 145 / 0.12);
+    --radius: 18px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, oklch(93% 0.05 145 / 0.5), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, oklch(95% 0.04 85 / 0.4), transparent 55%),
+      var(--sand);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: clamp(1.5rem, 1rem + 3vw, 5rem) clamp(1rem, 0.5rem + 3vw, 4rem);
+  }
+
+  .wrap { max-width: 1240px; margin: 0 auto; }
+
+  /* ---------- Header ---------- */
+  header { margin-bottom: clamp(2.5rem, 2rem + 3vw, 4rem); }
+  .eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.34em; text-transform: uppercase;
+    color: var(--bamboo); font-weight: 600; display: flex; align-items: center; gap: 0.7rem;
+  }
+  .eyebrow::before { content: ""; width: 34px; height: 1.5px; background: var(--bamboo); display: inline-block; }
+  h1 {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-size: clamp(2.4rem, 1rem + 6vw, 5rem); line-height: 0.98;
+    letter-spacing: -0.02em; margin: 1rem 0 0.4rem; color: var(--ink);
+  }
+  h1 em { font-style: italic; color: var(--bamboo-deep); }
+  .sub { font-size: clamp(1rem, 0.9rem + 0.4vw, 1.18rem); color: var(--ink-soft); max-width: 60ch; }
+
+  /* ---------- Framing strip ---------- */
+  .framing {
+    margin-top: 2rem; display: grid; gap: 1px; background: var(--line);
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 760px) { .framing { grid-template-columns: 1fr; } }
+  .frame-cell { background: var(--paper); padding: 1.2rem 1.4rem; }
+  .frame-cell .k { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }
+  .frame-cell .v { font-family: 'Fraunces', serif; font-size: 1.7rem; margin-top: 0.3rem; color: var(--ink); letter-spacing: -0.01em; }
+  .frame-cell .note { font-size: 0.84rem; color: var(--ink-soft); margin-top: 0.25rem; }
+  .frame-cell.flag .v { color: var(--clay); }
+
+  /* ---------- Section label ---------- */
+  .section-label {
+    font-family: 'Fraunces', serif; font-size: 1.5rem; margin: 3.2rem 0 1.4rem;
+    display: flex; align-items: baseline; gap: 0.8rem; color: var(--ink);
+  }
+  .section-label span { font-family:'Inter'; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }
+
+  /* ---------- Plan grid ---------- */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  @media (max-width: 1000px) { .plans { grid-template-columns: 1fr; } }
+
+  .plan {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.7rem 1.6rem 1.8rem; box-shadow: var(--shadow); position: relative;
+    display: flex; flex-direction: column; opacity: 0; transform: translateY(18px);
+    animation: rise 0.7s var(--ease) forwards;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .plan:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .plan:nth-child(1) { animation-delay: 0.05s; }
+  .plan:nth-child(2) { animation-delay: 0.15s; }
+  .plan:nth-child(3) { animation-delay: 0.25s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  .plan .num { font-family:'Fraunces', serif; font-size: 0.95rem; color: var(--bamboo); font-weight: 500; letter-spacing: 0.05em; }
+  .plan h3 { font-family:'Fraunces', serif; font-weight: 500; font-size: 1.45rem; line-height: 1.1; margin: 0.3rem 0 0.1rem; letter-spacing:-0.01em; }
+  .plan .tagline { font-size: 0.86rem; color: var(--ink-faint); margin-bottom: 1.2rem; }
+
+  .block-label { font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; margin-bottom: 0.5rem; }
+
+  /* cash mechanism */
+  .cash { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 1.4rem; }
+  .pill {
+    display:inline-block; font-size: 0.74rem; font-weight: 600; padding: 0.18rem 0.6rem;
+    border-radius: 999px; background: var(--bamboo-soft); color: var(--bamboo-deep); margin: 0.15rem 0.25rem 0.15rem 0;
+  }
+  .pill.warn { background: oklch(91% 0.07 60); color: oklch(45% 0.12 50); }
+  .pill.neutral { background: var(--sand-deep); color: var(--ink-soft); }
+
+  /* equity ramp */
+  .ramp { margin: 0.2rem 0 1.4rem; }
+  .ramp-track { display: flex; align-items: flex-end; gap: 8px; height: 110px; padding-top: 0.4rem; }
+  .ramp-step { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.4rem; }
+  .bar {
+    width: 100%; border-radius: 7px 7px 3px 3px;
+    background: linear-gradient(to top, var(--bamboo-deep), var(--bamboo));
+    position: relative; transform-origin: bottom; transform: scaleY(0);
+    animation: grow 0.8s var(--ease) forwards;
+  }
+  .bar.start { background: linear-gradient(to top, oklch(70% 0.05 145), oklch(80% 0.06 145)); }
+  .bar.peak { background: linear-gradient(to top, var(--gold), oklch(82% 0.1 88)); }
+  @keyframes grow { to { transform: scaleY(1); } }
+  .bar .pct { position: absolute; top: -1.3rem; left: 50%; transform: translateX(-50%); font-family:'Fraunces',serif; font-size: 0.95rem; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .ramp-step .stage { font-size: 0.64rem; color: var(--ink-faint); text-align: center; line-height: 1.15; min-height: 2.1em; }
+
+  .verdict {
+    margin-top: auto; border-top: 1px solid var(--line); padding-top: 1rem;
+    font-size: 0.88rem; color: var(--ink-soft);
+  }
+  .verdict .tag { font-weight: 600; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; display:block; margin-bottom: 0.35rem; }
+  .plan.strong { border-color: var(--bamboo); box-shadow: 0 0 0 1px var(--bamboo), var(--shadow-lift); }
+  .plan.strong .verdict .tag { color: var(--bamboo-deep); }
+  .plan.weak .verdict .tag { color: var(--clay); }
+  .plan.mid .verdict .tag { color: var(--ink-faint); }
+  .ribbon {
+    position: absolute; top: -1px; right: 1.4rem; background: var(--bamboo); color: white;
+    font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600;
+    padding: 0.4rem 0.7rem; border-radius: 0 0 8px 8px;
+  }
+
+  /* ---------- Recommended hybrid ---------- */
+  .hybrid {
+    margin-top: 3.4rem; border-radius: calc(var(--radius) + 4px); overflow: hidden;
+    border: 1px solid var(--bamboo-soft);
+    background:
+      radial-gradient(700px 300px at 90% -20%, oklch(90% 0.07 150 / 0.6), transparent 60%),
+      var(--paper);
+    box-shadow: var(--shadow-lift);
+  }
+  .hybrid-inner { padding: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); }
+  .hybrid .eyebrow { color: var(--clay); }
+  .hybrid .eyebrow::before { background: var(--clay); }
+  .hybrid h2 { font-family:'Fraunces',serif; font-weight: 400; font-size: clamp(1.6rem, 1rem + 2.5vw, 2.5rem); letter-spacing:-0.02em; margin: 0.7rem 0 0.6rem; }
+  .hybrid h2 em { font-style: italic; color: var(--bamboo-deep); }
+  .hybrid p { max-width: 68ch; color: var(--ink-soft); font-size: 1rem; }
+  .commit { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.8rem; }
+  @media (max-width: 760px) { .commit { grid-template-columns: 1fr; } }
+  .commit-card { background: var(--sand); border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem 1.4rem; }
+  .commit-card .lvl { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: var(--ink-faint); }
+  .commit-card .cap { font-family:'Fraunces',serif; font-size: 2.4rem; line-height: 1; margin: 0.4rem 0; }
+  .commit-card.full { border-color: var(--gold); background: linear-gradient(180deg, oklch(96% 0.05 88 / 0.5), var(--sand)); }
+  .commit-card.full .cap { color: oklch(58% 0.12 78); }
+  .commit-card.part .cap { color: var(--bamboo-deep); }
+  .commit-card .desc { font-size: 0.86rem; color: var(--ink-soft); margin-top: 0.2rem; }
+
+  /* ---------- Footer note ---------- */
+  .foot { margin-top: 3rem; font-size: 0.8rem; color: var(--ink-faint); border-top: 1px solid var(--line); padding-top: 1.2rem; display:flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
+  .foot strong { color: var(--ink-soft); font-weight: 600; }
+
+  /* ---------- Master timeline ---------- */
+  .timeline-card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 2px); box-shadow: var(--shadow-lift);
+    padding: clamp(1.3rem, 1rem + 1.4vw, 2.1rem); margin-top: 2rem;
+  }
+  .timeline-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.1rem; }
+  .timeline-head h3 { font-family:'Fraunces',serif; font-weight: 500; font-size: 1.45rem; letter-spacing:-0.01em; }
+  .timeline-head p { font-size: 0.85rem; color: var(--ink-soft); max-width: 44ch; margin-top: 0.2rem; }
+  /* swimlane timeline */
+  .timeline-card { --lane-info-w: 196px; }
+  .tl-key { display:flex; gap:1.4rem; flex-wrap:wrap; font-size:0.78rem; color:var(--ink-soft); }
+  .tl-key b { color:var(--ink); font-weight:600; }
+
+  .tl-head { display:grid; grid-template-columns: var(--lane-info-w) 1fr; }
+  .tl-head .arrow { display:flex; align-items:flex-end; padding-bottom:0.5rem; font-size:0.66rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-faint); font-weight:600; }
+  .ph-cols { display:grid; grid-template-columns:repeat(5,1fr); }
+  .ph { text-align:center; padding:0 0.4rem 0.6rem; border-left:1px solid var(--line); }
+  .ph:first-child { border-left:0; }
+  .ph .pn { font-weight:600; font-size:0.82rem; color:var(--ink); }
+  .ph .ps { font-size:0.7rem; color:var(--ink-faint); }
+
+  .lane { display:grid; grid-template-columns: var(--lane-info-w) 1fr; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-top:0.8rem; background:var(--paper); }
+  .lane-info { padding:0.9rem 1rem; border-right:1px solid var(--line); display:flex; flex-direction:column; gap:0.2rem; justify-content:center; }
+  .lane-info .ln { display:flex; align-items:center; gap:0.5rem; font-family:'Fraunces',serif; font-weight:500; font-size:1.08rem; }
+  .lane-info .ln .dot { width:9px; height:9px; border-radius:50%; flex:none; }
+  .lane-info .ld { font-size:0.74rem; color:var(--ink-soft); }
+  .track { padding:0.85rem 0 0.9rem; }
+
+  .eq-cells { display:grid; grid-template-columns:repeat(5,1fr); }
+  .eq-c { text-align:center; border-left:1px dashed var(--line); padding:0 0.25rem; }
+  .eq-c:first-child { border-left:0; }
+  .eq-c .pct { font-family:'Fraunces',serif; font-weight:500; font-size:1.12rem; line-height:1.1; color:var(--ink); }
+  .eq-c .lbl { font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-faint); margin-top:0.05rem; }
+  .eq-c.muted .pct { color:var(--line); }
+  .lane.p1 .eq-c .pct.on { color:var(--p1); }
+  .lane.p2 .eq-c .pct.on { color:var(--p2); }
+  .lane.p3 .eq-c .pct.on { color:var(--p3); }
+
+  .cash-cells { display:grid; grid-template-columns:repeat(5,1fr); margin-top:0.7rem; min-height:30px; align-items:center; padding:0 0.5rem; }
+  .cash-bar { height:24px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:600; padding:0 0.6rem; white-space:nowrap; }
+  .cash-none { grid-column:1/6; font-size:0.78rem; color:var(--ink-faint); font-style:italic; text-align:center; border:1px dashed var(--line); border-radius:7px; height:24px; display:flex; align-items:center; justify-content:center; }
+  .cash-p2 { background:var(--p2); color:var(--paper); margin:0 3px; }
+  .cash-p2-wrap { display:flex; border-radius:7px; overflow:hidden; }
+  .cash-half { flex:1; background:var(--p2); color:var(--paper); height:24px; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:600; }
+  .cash-half + .cash-half { border-left:2px solid var(--paper); }
+  .cash-p3 { grid-column:1/6; background:oklch(64% 0.12 55 / 0.22); color:var(--ink); position:relative; }
+  .cash-gap { grid-column:1/2; background:var(--p3); color:var(--paper); height:24px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:0.68rem; font-weight:600; }
+  .gap-note { font-size:0.68rem; color:var(--clay); font-weight:600; padding:0.3rem 0 0 0.5rem; }
+  .eq-upside { margin-top:5px; display:inline-flex; flex-direction:column; align-items:center; border:1.5px dashed var(--p2); border-radius:8px; padding:2px 7px; }
+  .eq-upside .u-pct { font-family:'Fraunces',serif; font-weight:500; font-size:0.98rem; color:var(--p2); line-height:1.05; }
+  .eq-upside .u-lbl { font-size:0.52rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-faint); }
+  .upside-note { font-size:0.68rem; color:var(--p2); font-weight:600; padding:0.4rem 0 0 0.5rem; }
+  .upside-note span { color:var(--ink-faint); font-weight:500; }
+  .lane.p3 .eq-upside { border-color:var(--p3); }
+  .lane.p3 .eq-upside .u-pct { color:var(--p3); }
+  .lane.p3 .upside-note { color:var(--p3); }
+
+  /* ---------- Revenue projection ---------- */
+  .rev-chart { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:1.7rem; align-items:end; }
+  .rev-col { display:flex; flex-direction:column; }
+  .rev-plot { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; min-height:280px; }
+  .rev-val { font-family:'Fraunces',serif; font-weight:500; font-size:1.3rem; color:var(--ink); margin-bottom:0.55rem; letter-spacing:-0.01em; }
+  .rev-bar { width:100%; border-radius:11px 11px 5px 5px; transform-origin:bottom; transform:scaleY(0); animation:grow 0.9s var(--ease) forwards; box-shadow:var(--shadow); }
+  .rev-foot { text-align:center; padding-top:0.8rem; }
+  .rev-year { font-family:'Inter'; font-weight:600; font-size:0.82rem; color:var(--ink); }
+  .rev-growth { font-size:0.72rem; font-weight:600; color:var(--bamboo); margin-top:0.15rem; }
+  .rev-growth.base { color:var(--ink-faint); }
+  .rev-aed { font-size:0.62rem; color:var(--ink-faint); margin-top:0.25rem; }
+  .rev-share { font-family:'Fraunces',serif; font-weight:500; font-size:1rem; color:var(--clay); margin-bottom:0.5rem; text-align:center; line-height:1.1; }
+  .rev-share span { display:block; font-family:'Inter'; font-size:0.56rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); font-weight:600; margin-top:1px; }
+  .calc-note { margin-top:1.5rem; padding-top:1.1rem; border-top:1px solid var(--line); font-size:0.86rem; color:var(--ink-soft); }
+  .calc-note b { color:var(--ink); font-weight:600; }
+  .calc-note .res { color:var(--clay); font-weight:700; }
+  @media (max-width:680px) { .rev-plot { min-height:190px; } .rev-val { font-size:1rem; } .rev-aed { display:none; } .rev-chart { gap:8px; } }
+
+  @media (max-width: 780px) {
+    .timeline-card { --lane-info-w: 124px; }
+    .ph .ps, .lane-info .ld { display:none; }
+    .cash-bar, .cash-p2, .cash-gap { font-size:0.62rem; }
+  }
+
+  .read-row { display: flex; gap: 0.6rem; align-items: baseline; margin-top: 1.2rem; font-size: 0.86rem; color: var(--ink-soft); }
+  .read-row b { color: var(--clay); font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plan, .bar, .rev-bar { animation: none !important; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">AYUVA &nbsp;·&nbsp; Partner Structuring</div>
+    <h1>Three ways to structure<br>your <em>partnership</em>.</h1>
+    <p class="sub">Your ask: <strong>20% equity + AED 50,000/mo salary.</strong> Here are three ways we could structure it — each pairing how you're paid with how your equity vests over the project.</p>
+
+    <div class="framing">
+      <div class="frame-cell">
+        <div class="k">Your Ask</div>
+        <div class="v">20% + 50k</div>
+        <div class="note">Equity + monthly salary</div>
+      </div>
+      <div class="frame-cell">
+        <div class="k">Commitment</div>
+        <div class="v">Part-time</div>
+        <div class="note">As discussed</div>
+      </div>
+      <div class="frame-cell">
+        <div class="k">Approach</div>
+        <div class="v">Milestone equity</div>
+        <div class="note">Vests as the project delivers</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="section-label">The timeline <span>When cash flows · When equity vests</span></div>
+
+  <div class="timeline-card">
+    <div class="timeline-head">
+      <div>
+        <h3>One project timeline, three deals</h3>
+        <p>Time runs left to right. Each row is one deal: the big numbers are equity earned at that stage, the colored bar is when cash is paid.</p>
+      </div>
+      <div class="tl-key">
+        <span><b>Big number</b> = equity %</span>
+        <span><b>Colored bar</b> = salary / cash paid</span>
+      </div>
+    </div>
+
+    <div class="tl-head">
+      <div class="arrow">Time →</div>
+      <div class="ph-cols">
+        <div class="ph"><div class="pn">Now</div><div class="ps">today</div></div>
+        <div class="ph"><div class="pn">Company setup</div><div class="ps">before build</div></div>
+        <div class="ph"><div class="pn">Construction</div><div class="ps">begins</div></div>
+        <div class="ph"><div class="pn">Grand opening</div><div class="ps">project live</div></div>
+        <div class="ph"><div class="pn">Full</div><div class="ps">performance</div></div>
+      </div>
+    </div>
+
+    <div class="lane p1">
+      <div class="lane-info">
+        <div class="ln"><span class="dot" style="background:var(--p1)"></span>Plan 1 · Pure equity</div>
+        <div class="ld">No salary, ever</div>
+      </div>
+      <div class="track">
+        <div class="eq-cells">
+          <div class="eq-c muted"><div class="pct">—</div></div>
+          <div class="eq-c"><div class="pct on">8%</div><div class="lbl">starts</div></div>
+          <div class="eq-c"><div class="pct on">11%</div></div>
+          <div class="eq-c"><div class="pct on">13%</div></div>
+          <div class="eq-c"><div class="pct on">15%</div><div class="lbl">full</div></div>
+        </div>
+        <div class="cash-cells">
+          <div class="cash-none">No cash paid — equity only</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lane p2">
+      <div class="lane-info">
+        <div class="ln"><span class="dot" style="background:var(--p2)"></span>Plan 2 · Phased</div>
+        <div class="ld">Paid per deliverable</div>
+      </div>
+      <div class="track">
+        <div class="eq-cells">
+          <div class="eq-c muted"><div class="pct">—</div></div>
+          <div class="eq-c muted"><div class="pct">—</div></div>
+          <div class="eq-c muted"><div class="pct">—</div></div>
+          <div class="eq-c"><div class="pct on">5%</div><div class="lbl">starts</div></div>
+          <div class="eq-c">
+            <div class="pct on">10%</div><div class="lbl">full</div>
+            <div class="eq-upside"><div class="u-pct">↑ 15%</div><div class="u-lbl">with funding</div></div>
+          </div>
+        </div>
+        <div class="cash-cells">
+          <div class="cash-p2-wrap" style="grid-column:2/5">
+            <div class="cash-half">50%</div>
+            <div class="cash-half">50%</div>
+          </div>
+        </div>
+        <div class="upside-note">↑ Equity can rise toward 15% if you bring in funding <span>— scaling with the amount raised (e.g. ¥10億).</span></div>
+      </div>
+    </div>
+
+    <div class="lane p3">
+      <div class="lane-info">
+        <div class="ln"><span class="dot" style="background:var(--p3)"></span>Plan 3 · Reduced salary</div>
+        <div class="ld">AED 20k every month</div>
+      </div>
+      <div class="track">
+        <div class="eq-cells">
+          <div class="eq-c muted"><div class="pct">—</div></div>
+          <div class="eq-c"><div class="pct on">~2%</div><div class="lbl">tbd</div></div>
+          <div class="eq-c"><div class="pct on">3%</div></div>
+          <div class="eq-c"><div class="pct on">4%</div></div>
+          <div class="eq-c">
+            <div class="pct on">5%</div><div class="lbl">full</div>
+            <div class="eq-upside"><div class="u-pct">↑ 15%</div><div class="u-lbl">with funding</div></div>
+          </div>
+        </div>
+        <div class="cash-cells">
+          <div class="cash-bar cash-p3">Monthly salary — every month, start to finish</div>
+          <div class="cash-gap">Pays now</div>
+        </div>
+        <div class="gap-note">↑ Salary is paid from day one, before construction begins.</div>
+        <div class="upside-note">↑ Equity can rise toward 15% if you bring in funding <span>— scaling with the amount raised (e.g. ¥10億).</span></div>
+      </div>
+    </div>
+
+    <div class="read-row">
+      <span><b>In short:</b> each plan reaches a different equity ceiling — 15%, 10%, or 5% — paired with a different way of paying you: no salary (Plan 1), two staged payments across the build (Plan 2), or a monthly salary throughout (Plan 3).</span>
+    </div>
+  </div>
+
+  <div class="section-label">Revenue projection <span>Five-year · AED</span></div>
+
+  <div class="timeline-card">
+    <div class="timeline-head">
+      <div>
+        <h3>Five-year revenue projection</h3>
+        <p>Projected annual revenue as the facility ramps from opening to full performance.</p>
+      </div>
+      <div class="tl-key">
+        <span><b>Bars</b> = annual revenue</span>
+        <span><b>%</b> = year-on-year growth</span>
+      </div>
+    </div>
+    <div class="rev-chart">
+      <div class="rev-col">
+        <div class="rev-plot"><div class="rev-val">88.0M</div><div class="rev-share">↳ 2.97M<span>15% share</span></div><div class="rev-bar" style="height:138px;background:linear-gradient(to top,var(--gold),oklch(85% 0.09 92));animation-delay:.10s"></div></div>
+        <div class="rev-foot"><div class="rev-year">Year 1</div><div class="rev-growth base">base</div><div class="rev-aed">88,000,000 AED</div></div>
+      </div>
+      <div class="rev-col">
+        <div class="rev-plot"><div class="rev-val">105.6M</div><div class="rev-bar" style="height:165px;background:linear-gradient(to top,oklch(66% 0.13 122),oklch(80% 0.13 120));animation-delay:.20s"></div></div>
+        <div class="rev-foot"><div class="rev-year">Year 2</div><div class="rev-growth">+20%</div><div class="rev-aed">105,600,000 AED</div></div>
+      </div>
+      <div class="rev-col">
+        <div class="rev-plot"><div class="rev-val">126.7M</div><div class="rev-bar" style="height:198px;background:linear-gradient(to top,var(--bamboo),oklch(66% 0.11 152));animation-delay:.30s"></div></div>
+        <div class="rev-foot"><div class="rev-year">Year 3</div><div class="rev-growth">+20%</div><div class="rev-aed">126,720,000 AED</div></div>
+      </div>
+      <div class="rev-col">
+        <div class="rev-plot"><div class="rev-val">139.4M</div><div class="rev-bar" style="height:218px;background:linear-gradient(to top,var(--bamboo-deep),oklch(50% 0.10 168));animation-delay:.40s"></div></div>
+        <div class="rev-foot"><div class="rev-year">Year 4</div><div class="rev-growth">+10%</div><div class="rev-aed">139,392,000 AED</div></div>
+      </div>
+      <div class="rev-col">
+        <div class="rev-plot"><div class="rev-val">153.3M</div><div class="rev-bar" style="height:240px;background:linear-gradient(to top,oklch(48% 0.09 205),oklch(66% 0.09 200));animation-delay:.50s"></div></div>
+        <div class="rev-foot"><div class="rev-year">Year 5</div><div class="rev-growth">+10%</div><div class="rev-aed">153,331,200 AED</div></div>
+      </div>
+    </div>
+    <div class="calc-note"><b>Year 1 share —</b> 22.5% of 88.0M&nbsp;=&nbsp;19.8M &nbsp;·&nbsp; 15% of 19.8M&nbsp;=&nbsp;<span class="res">2.97M</span></div>
+  </div>
+
+  <div class="foot">
+    <span><strong>AYUVA</strong> · Partnership structures</span>
+    <span>Equity vests on milestones · final terms subject to agreement</span>
+  </div>
+
+</div>
+</body>
+</html>
