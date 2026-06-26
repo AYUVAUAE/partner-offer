@@ -234,7 +234,7 @@
   /* ---------- Revenue projection ---------- */
   .rev-chart { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:1.7rem; align-items:end; }
   .rev-col { display:flex; flex-direction:column; }
-  .rev-plot { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; min-height:280px; }
+  .rev-plot { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; min-height:350px; }
   .rev-val { font-family:'Fraunces',serif; font-weight:500; font-size:1.3rem; color:var(--ink); margin-bottom:0.55rem; letter-spacing:-0.01em; }
   .rev-bar { width:100%; border-radius:11px 11px 5px 5px; transform-origin:bottom; transform:scaleY(0); animation:grow 0.9s var(--ease) forwards; box-shadow:var(--shadow); }
   .rev-foot { text-align:center; padding-top:0.8rem; }
@@ -242,8 +242,10 @@
   .rev-growth { font-size:0.72rem; font-weight:600; color:var(--bamboo); margin-top:0.15rem; }
   .rev-growth.base { color:var(--ink-faint); }
   .rev-aed { font-size:0.62rem; color:var(--ink-faint); margin-top:0.25rem; }
-  .rev-share { font-family:'Fraunces',serif; font-weight:500; font-size:1rem; color:var(--clay); margin-bottom:0.5rem; text-align:center; line-height:1.1; }
-  .rev-share span { display:block; font-family:'Inter'; font-size:0.56rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); font-weight:600; margin-top:1px; }
+  .rev-shares { display:flex; flex-direction:column; gap:2px; margin-bottom:0.55rem; align-items:flex-start; }
+  .rs { font-size:0.66rem; font-weight:600; color:var(--ink-soft); display:flex; align-items:center; gap:5px; white-space:nowrap; }
+  .rs::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--c); flex:none; }
+  .rs b { font-family:'Fraunces',serif; font-weight:500; color:var(--ink); }
   .calc-note { margin-top:1.5rem; padding-top:1.1rem; border-top:1px solid var(--line); font-size:0.86rem; color:var(--ink-soft); }
   .calc-note b { color:var(--ink); font-weight:600; }
   .calc-note .res { color:var(--clay); font-weight:700; }
@@ -405,27 +407,27 @@
     </div>
     <div class="rev-chart">
       <div class="rev-col">
-        <div class="rev-plot"><div class="rev-val">88.0M</div><div class="rev-share">↳ 2.97M<span>15% share</span></div><div class="rev-bar" style="height:138px;background:linear-gradient(to top,var(--gold),oklch(85% 0.09 92));animation-delay:.10s"></div></div>
+        <div class="rev-plot"><div class="rev-val">88.0M</div><div class="rev-shares"><div class="rs" style="--c:var(--p1)">15% <b>2.97M</b></div><div class="rs" style="--c:var(--p2)">10% <b>1.98M</b></div><div class="rs" style="--c:var(--p3)">5% <b>0.99M</b></div></div><div class="rev-bar" style="height:138px;background:linear-gradient(to top,var(--gold),oklch(85% 0.09 92));animation-delay:.10s"></div></div>
         <div class="rev-foot"><div class="rev-year">Year 1</div><div class="rev-growth base">base</div><div class="rev-aed">88,000,000 AED</div></div>
       </div>
       <div class="rev-col">
-        <div class="rev-plot"><div class="rev-val">105.6M</div><div class="rev-bar" style="height:165px;background:linear-gradient(to top,oklch(66% 0.13 122),oklch(80% 0.13 120));animation-delay:.20s"></div></div>
+        <div class="rev-plot"><div class="rev-val">105.6M</div><div class="rev-shares"><div class="rs" style="--c:var(--p1)">15% <b>3.56M</b></div><div class="rs" style="--c:var(--p2)">10% <b>2.38M</b></div><div class="rs" style="--c:var(--p3)">5% <b>1.19M</b></div></div><div class="rev-bar" style="height:165px;background:linear-gradient(to top,oklch(66% 0.13 122),oklch(80% 0.13 120));animation-delay:.20s"></div></div>
         <div class="rev-foot"><div class="rev-year">Year 2</div><div class="rev-growth">+20%</div><div class="rev-aed">105,600,000 AED</div></div>
       </div>
       <div class="rev-col">
-        <div class="rev-plot"><div class="rev-val">126.7M</div><div class="rev-bar" style="height:198px;background:linear-gradient(to top,var(--bamboo),oklch(66% 0.11 152));animation-delay:.30s"></div></div>
+        <div class="rev-plot"><div class="rev-val">126.7M</div><div class="rev-shares"><div class="rs" style="--c:var(--p1)">15% <b>4.28M</b></div><div class="rs" style="--c:var(--p2)">10% <b>2.85M</b></div><div class="rs" style="--c:var(--p3)">5% <b>1.43M</b></div></div><div class="rev-bar" style="height:198px;background:linear-gradient(to top,var(--bamboo),oklch(66% 0.11 152));animation-delay:.30s"></div></div>
         <div class="rev-foot"><div class="rev-year">Year 3</div><div class="rev-growth">+20%</div><div class="rev-aed">126,720,000 AED</div></div>
       </div>
       <div class="rev-col">
-        <div class="rev-plot"><div class="rev-val">139.4M</div><div class="rev-bar" style="height:218px;background:linear-gradient(to top,var(--bamboo-deep),oklch(50% 0.10 168));animation-delay:.40s"></div></div>
+        <div class="rev-plot"><div class="rev-val">139.4M</div><div class="rev-shares"><div class="rs" style="--c:var(--p1)">15% <b>4.70M</b></div><div class="rs" style="--c:var(--p2)">10% <b>3.14M</b></div><div class="rs" style="--c:var(--p3)">5% <b>1.57M</b></div></div><div class="rev-bar" style="height:218px;background:linear-gradient(to top,var(--bamboo-deep),oklch(50% 0.10 168));animation-delay:.40s"></div></div>
         <div class="rev-foot"><div class="rev-year">Year 4</div><div class="rev-growth">+10%</div><div class="rev-aed">139,392,000 AED</div></div>
       </div>
       <div class="rev-col">
-        <div class="rev-plot"><div class="rev-val">153.3M</div><div class="rev-bar" style="height:240px;background:linear-gradient(to top,oklch(48% 0.09 205),oklch(66% 0.09 200));animation-delay:.50s"></div></div>
+        <div class="rev-plot"><div class="rev-val">153.3M</div><div class="rev-shares"><div class="rs" style="--c:var(--p1)">15% <b>5.17M</b></div><div class="rs" style="--c:var(--p2)">10% <b>3.45M</b></div><div class="rs" style="--c:var(--p3)">5% <b>1.72M</b></div></div><div class="rev-bar" style="height:240px;background:linear-gradient(to top,oklch(48% 0.09 205),oklch(66% 0.09 200));animation-delay:.50s"></div></div>
         <div class="rev-foot"><div class="rev-year">Year 5</div><div class="rev-growth">+10%</div><div class="rev-aed">153,331,200 AED</div></div>
       </div>
     </div>
-    <div class="calc-note"><b>Year 1 share —</b> 22.5% of 88.0M&nbsp;=&nbsp;19.8M &nbsp;·&nbsp; 15% of 19.8M&nbsp;=&nbsp;<span class="res">2.97M</span></div>
+    <div class="calc-note"><b>Annual share</b> = equity % of the 22.5% profit pool (e.g. Year 1: 22.5% of 88.0M = 19.8M, then 15% = 2.97M). Shown per year at each ceiling: <span style="color:var(--p1);font-weight:700">●</span> 15% (Plan 1) &nbsp;·&nbsp; <span style="color:var(--p2);font-weight:700">●</span> 10% (Plan 2) &nbsp;·&nbsp; <span style="color:var(--p3);font-weight:700">●</span> 5% (Plan 3)</div>
   </div>
 
   <div class="foot">
