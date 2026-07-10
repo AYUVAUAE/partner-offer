@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYUVA — ワリード契約書 作成依頼パッケージ（ユウタさん宛）</title>
+<style>
+  :root{
+    --ink:#15171c; --ink2:#3a3f4a; --paper:#ffffff; --bg:#f4f4f2;
+    --accent:#ffd84d; --accent-dark:#b8960a; --line:#e3e3de;
+    --red:#b3261e; --green:#1a7a4a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Inter","Helvetica Neue",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.75; font-size:15px;}
+  .page{max-width:880px; margin:0 auto; padding:48px 28px 96px;}
+  header.doc{background:var(--ink); color:#fff; border-radius:14px; padding:36px 40px; margin-bottom:36px;}
+  header.doc .kicker{display:inline-block; background:var(--accent); color:var(--ink);
+    font-weight:700; font-size:12px; letter-spacing:.12em; padding:4px 12px; border-radius:999px; margin-bottom:14px;}
+  header.doc h1{font-size:26px; line-height:1.4; font-weight:800;}
+  header.doc .sub{color:#c9cdd6; margin-top:10px; font-size:13.5px;}
+  h2{font-size:20px; font-weight:800; margin:48px 0 16px; padding-left:14px; border-left:6px solid var(--accent);}
+  h3{font-size:16px; font-weight:700; margin:26px 0 10px; color:var(--ink);}
+  p{margin:10px 0;}
+  .card{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:24px 28px; margin:16px 0;}
+  table{width:100%; border-collapse:collapse; margin:14px 0; background:var(--paper); font-size:14px;}
+  th{background:var(--ink); color:#fff; text-align:left; padding:10px 14px; font-weight:600;}
+  td{padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  .flag{background:#fdf6e3; border-left:4px solid var(--accent-dark); padding:12px 18px; border-radius:0 8px 8px 0; margin:12px 0; font-size:14px;}
+  .flag b{color:var(--accent-dark);}
+  .danger{background:#fbeaea; border-left:4px solid var(--red);}
+  .danger b{color:var(--red);}
+  .ok{background:#e9f5ee; border-left:4px solid var(--green);}
+  .ok b{color:var(--green);}
+  ol.steps{counter-reset:step; list-style:none; margin:14px 0;}
+  ol.steps li{position:relative; padding:10px 0 10px 44px; border-bottom:1px dashed var(--line);}
+  ol.steps li:last-child{border-bottom:none;}
+  ol.steps li::before{counter-increment:step; content:counter(step);
+    position:absolute; left:0; top:10px; width:28px; height:28px; border-radius:50%;
+    background:var(--accent); color:var(--ink); font-weight:800; font-size:14px;
+    display:flex; align-items:center; justify-content:center;}
+  ul.plain{margin:8px 0 8px 22px;}
+  ul.plain li{margin:6px 0;}
+  .contract{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:36px 44px; margin:20px 0;
+    font-family:"Georgia","Times New Roman",serif; font-size:14.5px; color:#222;}
+  .contract h3{font-family:inherit; font-size:15.5px; margin:28px 0 8px; text-transform:uppercase; letter-spacing:.04em;}
+  .contract h4{font-size:14.5px; margin:16px 0 6px;}
+  .contract .ctitle{text-align:center; font-size:19px; font-weight:700; margin-bottom:4px;}
+  .contract .csub{text-align:center; color:#777; font-size:12.5px; margin-bottom:26px;}
+  .contract table{font-size:13.5px;}
+  .contract th{background:#2b2f38;}
+  .ph{background:#fff3bf; padding:0 4px; border-radius:3px; font-weight:600;}
+  .watermark{display:inline-block; border:2px solid var(--red); color:var(--red); font-weight:800;
+    padding:2px 14px; border-radius:6px; letter-spacing:.08em; font-size:12px; margin-bottom:16px;}
+  .sig{display:flex; gap:40px; margin-top:40px;}
+  .sig div{flex:1; border-top:1px solid #999; padding-top:8px; font-size:13px; color:#555;}
+  footer{margin-top:56px; color:#8a8f99; font-size:12.5px; text-align:center;}
+  @media print{ body{background:#fff;} .page{padding:0;} .card,.contract{border:none; box-shadow:none;} }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="doc">
+  <span class="kicker">AYUVA — 社内限り / INTERNAL</span>
+  <h1>ワリード（Waleed Alhudhud）契約書<br>作成依頼パッケージ — ユウタさん宛</h1>
+  <div class="sub">作成日: 2026-07-10 ｜ 根拠: 2026-07-02 嶋田社長 × バルラジ 会議（議事録・録音あり） ｜ 作成: バルラジ</div>
+</header>
+
+<!-- ============ PART 1: 日本語の指示 ============ -->
+
+<h2>1. 背景（なぜこの契約が必要か）</h2>
+<div class="card">
+<p><b>AYUVA</b> はドバイで進めている高級ウェルネス施設プロジェクトです。<b>ワリード氏（Waleed Alhudhud）</b>を事業パートナーとして迎えるにあたり、正式な契約書を交わします。</p>
+<ul class="plain">
+  <li><b>ワリード氏の役割：</b>会社セットアップの支援、土地の選定（政府系の土地リレーションを持つ）、投資家からの資金調達、施設立ち上げの実務。</li>
+  <li><b>雇用形態：</b>パートタイム。時間管理ではなく、<b>期限付きマイルストーン</b>で成果を管理する。</li>
+  <li><b>経緯：</b>本人の当初要求は「株式20% + 給料 40–50K/月」。2026-07-02 の会議で嶋田社長とバルラジが、これを<b>マイルストーン連動型</b>の条件に再構成し、社内合意済み。</li>
+</ul>
+</div>
+
+<h2>2. 決定済みの条件（この数字がベース）</h2>
+<div class="card">
+
+<h3>2-1. 株式（エクイティ）</h3>
+<table>
+  <tr><th>調達額（日本円・累計）</th><th>付与する株式</th></tr>
+  <tr><td>3億円 達成</td><td>5%</td></tr>
+  <tr><td>7億円 達成</td><td>10%</td></tr>
+  <tr><td>10億円 達成</td><td><b>15%（本人分の上限）</b></td></tr>
+</table>
+<ul class="plain">
+  <li>本人分は <b>最大15%</b>。それとは別に、<b>5%の「配布枠」</b>を用意する（ワリード氏が自分のパートナー企業に配布できる枠。ただし<b>配布先は会社の事前承認が必須</b>。配布先候補は現時点で未確定）。</li>
+  <li>10億円達成以降は株式は増えない（15%が上限）。それ以降の調達はコミッションのみ継続。</li>
+</ul>
+
+<h3>2-2. コミッション（調達額に対する成功報酬・段階制）</h3>
+<table>
+  <tr><th>調達額の区分（累計・限界方式）</th><th>コミッション率</th></tr>
+  <tr><td>0 〜 3億円 の部分</td><td>5%</td></tr>
+  <tr><td>3億円超 〜 7億円 の部分</td><td>7%</td></tr>
+  <tr><td>7億円超（10億円超も同様）</td><td>10%</td></tr>
+</table>
+<p style="font-size:13.5px; color:#555;">※「限界方式」= 例えば13億円調達した場合、最初の3億は5%、次の4億は7%、残りの6億は10%で計算する（全額に一律の率を掛けるのではない）。</p>
+
+<h3>2-3. 給料（パートタイム）</h3>
+<table>
+  <tr><th>ステージ</th><th>月額</th></tr>
+  <tr><td>スタート（ベースライン）</td><td>20K</td></tr>
+  <tr><td>デザイン業務も担当する場合（佐々木さんが不要になるレベル）、または土地確定後</td><td>30K</td></tr>
+  <tr><td>土地確定後の契約見直し時に交渉可能な上限</td><td>最大 40K</td></tr>
+</table>
+<p style="font-size:13.5px; color:#555;">※通貨は会議で明言されていない（AED想定）。→ 要確認事項（後述 §4）。</p>
+
+<h3>2-4. 業務管理・フェーズ</h3>
+<ul class="plain">
+  <li>時間拘束ではなく、<b>デッドライン付きマイルストーン</b>で管理（達成すれば勤務時間は自由）。</li>
+  <li>フェーズは3段階：<b>① セットアップ → ② 建設（コンストラクション） → ③ オープニング／運営</b>。フェーズごとに役割リストとマイルストーンを別紙（Schedule）で定義する。</li>
+  <li><b>具体的なマイルストーンの中身は未設計。</b>ここはユウタさんのプロジェクト経験を借りたい領域です（→ §3 タスク2）。</li>
+</ul>
+
+<h3>2-5. 条件見直しのトリガー（重要）</h3>
+<div class="flag ok"><b>本契約の全条件は「仮条件」であり、土地の確定を契約見直しのトリガーとする。</b>この見直し条項自体を契約書に明記する。土地が決まった時点で役割分担・給料・追加条件を再交渉する（例：想定外の条件—水上建設など—が出てきた場合に対応するため）。</div>
+
+<h3>2-6. セービング（コスト削減）評価条項 — 書き方が特に重要</h3>
+<div class="card" style="background:#fbfbf8; border-style:dashed; margin:10px 0;">
+<p><b>仕組み：</b>ワリード氏が紹介したベンダー・土地などで、市場価格より安く調達できた場合、その差額（セービング）を<b>会社が公式に本人の成果として記録・評価</b>する。評価は現金、または本人の「バーチャル口座」に積み立てて後に株式等へ転換できる形とする。</p>
+<p><b>例：</b>市場最安値が 1.2M のところ、ワリード氏の紹介で 1.0M で調達 → 差額 0.2M を本人のセービング実績として記録。</p>
+<div class="flag"><b>書き方について（嶋田社長・バルラジで合意している方針の共有です）：</b>この条項は「ベンダーからリベートを受け取ってはならない」という禁止文言ではなく、「会社にもたらした削減額を公式に評価・報酬化する」という<b>ポジティブなベネフィット条項</b>として書きたいと考えています。狙いは2つあります：(1) 本人のモチベーション設計、(2) 万一裏でベンダー側から金銭を受け取っていた場合に、「会社から正式に評価を受けながら二重に受領していた」ことになり、<b>法的措置を取りやすくなる</b>こと。この意図はワリード氏本人には伝えない予定です（社内限りの背景として共有します）。もし法的観点からより良い構成があれば、ぜひご提案ください。</div>
+</div>
+</div>
+
+<h2>3. ユウタさんにお願いしたいこと</h2>
+<div class="card">
+<p style="margin-bottom:14px;">ユウタさんは法律面の知見と、いろいろなプロジェクトを見てこられた経験をお持ちなので、単なる文書化ではなく<b>「契約としてどう組むべきか」の設計段階からお力を借りたい</b>と思っています。以下、お願いしたい内容です。</p>
+<ol class="steps">
+  <li><b>上記 §2 の条件をベースに、法的に有効な日本語の正式契約書の作成をお願いしたいです。</b>下の §5 に英語のサンプル契約を付けました。あくまで<b>構成イメージの共有用</b>なので、そのまま翻訳していただく必要はまったくありません。法的に正しい形へ、ユウタさんの判断で自由に再構成していただけたら嬉しいです。</li>
+  <li><b>マイルストーンの設計は、ぜひユウタさんの経験からご提案いただきたい領域です。</b>我々が決めているのはフェーズ（セットアップ／建設／オープニング）と給料の段階（20K→30K→最大40K）という「枠」だけで、中身はまだ白紙です。ユウタさんがこれまでのプロジェクトで見てこられた相場観で、ベストと思う形をご提案ください：
+    <ul class="plain" style="margin-top:8px;">
+      <li><b>(a) フェーズ別の業務マイルストーン（Schedule A）：</b>各フェーズでワリード氏が達成すべき成果物・期限の候補リスト。例として、会社設立書類の完了、土地候補リストの提出、土地確定、主要ベンダー選定、着工、竣工検査、開業などを想定していますが、粒度や期限感はユウタさんの感覚を信頼してお任せします。</li>
+      <li><b>(b) 給料ラダーのマイルストーン：</b>20K→30K→40K の各段階に、どんな「達成条件・昇給条件」を紐づけるのが妥当か。我々が把握しているのは「土地確定」「デザイン業務の引き受け」の2つだけです。過去のプロジェクトで「この時点で報酬を上げるのが自然」と感じられた節目があれば、ぜひ提案に含めていただきたいです。</li>
+      <li><b>(c) 各マイルストーンの完了判定基準：</b>後で「達成した／していない」で揉めないよう、できるだけ測定可能な形（書類の提出、承認の取得、契約の締結など）にできればと考えています。</li>
+    </ul>
+    いずれも<b>最終決定は経営陣（嶋田社長・バルラジ）側で行います</b>ので、遠慮なくベスト案を出していただけるのが一番ありがたいです。判断に迷うものは選択肢の併記で全く問題ありません。</li>
+  <li><b>文言のトーンは「禁止・制限」より「ベネフィット」の framing でお願いできればと思います。</b>特にセービング条項（§2-6）。本人が読んだときに「自分に有利な契約だ」と感じられる書き方が理想です。昇給マイルストーンも「条件を満たせば上がっていける」<b>上りのラダー</b>として見えると嬉しいです。</li>
+  <li><b>曖昧な点・法的に決めるべき点は、無理に埋めていただかなくて大丈夫です。</b>「質問リスト」としてバルラジにお戻しいただけると助かります。（現時点で分かっているオープン事項は §4 にまとめました。）</li>
+  <li><b>ベスティング／クローバックの条項もご検討をお願いしたいです。</b>社内の方針として、株式は即時全付与ではなく、(a) デューデリジェンス完了を停止条件（条件成就まで付与保留）とし、(b) 途中離脱（bad leaver）や重要事実の虚偽申告が発覚した場合の返還（claw-back）を入れたいと考えています。具体的な組み方はユウタさんの知見にお任せします。</li>
+  <li><b>流れの共有：</b>ユウタさんの日本語ドラフト → バルラジが英語版を作成 → 英語ネイティブがブラッシュアップ → 経営陣（嶋田社長）が数字を最終確認、という順で進める予定です。数字の微調整（もう少し厳しくするか等）は最終段階で経営陣が判断します。</li>
+</ol>
+</div>
+
+<h2>4. オープン事項・注意点（先に共有しておきたいこと）</h2>
+<div class="card">
+<p style="margin-bottom:14px;">ドラフト中に引っかかりそうな点を、先回りしてまとめておきます。</p>
+<div class="flag danger"><b>① 15%のトリガー金額：</b>会議中の発言に「7億円で15%」と「10億円で15%」の揺れがありました。社内で確認済みで、<b>正しくは「10億円で15%」</b>です（§2-1 の表が正）。ドラフトはこちらでお願いします。</div>
+<div class="flag"><b>② 給料の通貨：</b>会議で明言されていません。AED想定ですが、確定ではないので契約書上はプレースホルダー（<span class="ph">[AED]</span>）のままにしておいていただけると助かります。</div>
+<div class="flag"><b>③ 契約主体：</b>ホールディング会社は未設立です（DIFC設立予定、名称未定）。契約書上は <span class="ph">[AYUVA Holding Company — 名称確定後に差し替え]</span> のプレースホルダーでお願いします。</div>
+<div class="flag"><b>④ 5%配布枠の配布先：</b>候補企業は確認中・未確定です。「会社の事前承認を条件とする」ことだけ明記し、社名は入れない形にしたいと考えています。</div>
+<div class="flag"><b>⑤ 準拠法・管轄：</b>UAE想定ですが未決定です。ここはむしろユウタさんのご意見をいただきたいところで、法的観点からの推奨（UAE法か、DIFC法か、日本法か）を添えていただけるとありがたいです。</div>
+<div class="flag"><b>⑥ 株式付与の停止条件（DD）：</b>本人の会社書類（MoA＝定款、trade license、警察証明 PCC）の提出と、当社側のバックグラウンドチェック完了を<b>株式付与の前提条件</b>にしたいと考えています。詳細な事情を契約書に書く必要はなく、「所定のデューデリジェンスの完了」といった中立的な文言で大丈夫です。</div>
+</div>
+
+<h2>5. サンプル契約書（英語・参考用）</h2>
+<p>以下は<b>構成イメージを共有するためのサンプル</b>です。黄色いハイライト <span class="ph">[　]</span> は未確定のプレースホルダー。法的な正確さより「何をどこに入れるか」を伝えるためのものです。</p>
+
+<!-- ============ PART 2: SAMPLE CONTRACT (ENGLISH) ============ -->
+
+<div class="contract">
+<div class="watermark">SAMPLE — FOR DRAFTING REFERENCE ONLY / 参考用サンプル</div>
+<div class="ctitle">PARTNER ENGAGEMENT AND INCENTIVE AGREEMENT</div>
+<div class="csub">(Part-Time, Milestone-Based) — DRAFT v0.1 — NOT FOR EXECUTION</div>
+
+<p>This Agreement is entered into on <span class="ph">[DATE]</span> by and between:</p>
+<p><b>(1) <span class="ph">[AYUVA HOLDING COMPANY — legal name TBD, DIFC entity to be incorporated]</span></b> (the "<b>Company</b>"); and</p>
+<p><b>(2) Mr. Waleed Alhudhud</b>, holder of <span class="ph">[passport / Emirates ID no.]</span> (the "<b>Partner</b>").</p>
+
+<h3>Article 1 — Appointment and Role</h3>
+<p>1.1 The Company engages the Partner on a <b>part-time, milestone-managed basis</b> to support the AYUVA project (the "Project") in the areas of: (a) corporate setup support; (b) land sourcing and government relations; (c) investor introductions and fundraising; and (d) vendor sourcing and project support as agreed per Phase.</p>
+<p>1.2 The Partner's performance shall be measured by <b>deadline-bound milestones</b> as set out in <b>Schedule A</b>, not by working hours. The Partner is free to organize his own schedule, provided milestones are met by their deadlines.</p>
+
+<h3>Article 2 — Phases</h3>
+<p>2.1 The engagement is structured in three Phases: <b>Phase 1 — Setup</b>; <b>Phase 2 — Construction</b>; <b>Phase 3 — Opening &amp; Operations</b>. The role list and milestones for each Phase are defined in Schedule A and shall be reviewed at each Phase transition.</p>
+
+<h3>Article 3 — Remuneration (Monthly Fee)</h3>
+<p>3.1 Baseline fee: <span class="ph">[AED]</span> <b>20,000 per month</b> (part-time).</p>
+<p>3.2 The fee increases to <span class="ph">[AED]</span> <b>30,000 per month</b> upon the earlier of: (a) the Partner assuming full responsibility for the design workstream; or (b) the Land Acquisition Date (as defined in Article 7).</p>
+<p>3.3 At the Terms Review (Article 7), the parties may negotiate the fee up to a maximum of <span class="ph">[AED]</span> <b>40,000 per month</b>, based on the agreed division of roles.</p>
+<p>3.4 The specific conditions and milestones triggering each fee step under this Article (the "<b>Fee Progression Milestones</b>") are set out in <b>Schedule C</b> <span class="ph">[to be proposed by the drafter based on project experience; approved by management]</span>.</p>
+
+<h3>Article 4 — Fundraising Commission</h3>
+<p>4.1 The Company shall pay the Partner a commission on capital actually received by the Company from investors introduced by the Partner, calculated on a <b>marginal (tiered) basis</b> over cumulative funds raised:</p>
+<table>
+  <tr><th>Cumulative funds raised (JPY)</th><th>Commission rate (on that portion)</th></tr>
+  <tr><td>Up to ¥300,000,000</td><td>5%</td></tr>
+  <tr><td>Above ¥300,000,000 up to ¥700,000,000</td><td>7%</td></tr>
+  <tr><td>Above ¥700,000,000 (no upper limit)</td><td>10%</td></tr>
+</table>
+<p>4.2 For clarity: the applicable rate applies only to the portion of funds within each tier. Commission at 10% continues beyond ¥1,000,000,000 even after the equity cap in Article 5 is reached.</p>
+<p>4.3 Commission becomes payable only upon <span class="ph">[receipt and clearance of funds / completion of subscription documentation — legal mechanics TBD]</span>.</p>
+
+<h3>Article 5 — Equity Incentive</h3>
+<p>5.1 Subject to Articles 5.4 and 5.5, the Partner shall be granted equity in <span class="ph">[the Company / the entities designated by the Company]</span> upon achieving the following cumulative fundraising milestones:</p>
+<table>
+  <tr><th>Cumulative funds raised (JPY)</th><th>Equity granted (aggregate)</th></tr>
+  <tr><td>¥300,000,000</td><td>5%</td></tr>
+  <tr><td>¥700,000,000</td><td>10%</td></tr>
+  <tr><td>¥1,000,000,000</td><td><b>15% (maximum personal cap)</b></td></tr>
+</table>
+<p>5.2 The Partner's personal equity shall not exceed <b>15%</b> under any circumstances.</p>
+<p>5.3 <b>Allocation Pool.</b> In addition, the Company reserves a pool of up to <b>5%</b> which the Partner may propose to allocate to strategic partners contributing to the Project. <b>Any allocation from this pool requires the prior written approval of the Company</b>, at the Company's sole discretion.</p>
+<p>5.4 <b>Conditions precedent.</b> Any grant of equity under this Article is conditional upon: (a) the Partner providing his corporate and personal documentation as reasonably requested by the Company (including memorandum of association, trade license, and police clearance certificate); and (b) the satisfactory completion of the Company's standard due-diligence procedures.</p>
+<p>5.5 <b>Vesting and claw-back.</b> Equity granted under this Article shall vest as set out in <b>Schedule B</b> <span class="ph">[vesting schedule TBD — 社内方針としてベスティング必須]</span>. Vested and unvested equity shall be subject to forfeiture or repurchase at nominal value in the event of: (a) the Partner's voluntary departure before <span class="ph">[trigger]</span>; (b) termination for cause; or (c) any material misrepresentation by the Partner in connection with this Agreement.</p>
+
+<h3>Article 6 — Cost-Savings Recognition</h3>
+<p>6.1 Where the Partner sources land, vendors, or services for the Project at terms demonstrably better than prevailing market terms, the Company shall <b>officially record the verified savings as the Partner's achievement</b>.</p>
+<p>6.2 Recognized savings shall be credited to the Partner's <b>Achievement Account</b> maintained by the Company, and may — at the Company's election and by mutual agreement — be rewarded in cash, or accumulated and converted into equity or other consideration.</p>
+<p>6.3 <i>Worked example:</i> if the verified market benchmark for a construction package is 1,200,000 and the Partner procures it at 1,000,000, the difference of 200,000 is recorded to the Partner's Achievement Account.</p>
+<p>6.4 The Partner confirms that the consideration set out in this Agreement (including this Article 6) constitutes the <b>entirety of his remuneration</b> in connection with the Project.</p>
+
+<h3>Article 7 — Provisional Terms; Review upon Land Acquisition</h3>
+<p>7.1 The parties acknowledge that the terms of this Agreement are <b>provisional</b> and reflect the pre-land-acquisition stage of the Project.</p>
+<p>7.2 Upon the Company's execution of a binding agreement to acquire or lease the Project site (the "<b>Land Acquisition Date</b>"), the parties shall conduct a <b>full review of this Agreement</b>, including the division of roles, milestones, remuneration, and any additional terms arising from the specific characteristics of the site. Amended terms shall be recorded in a written amendment signed by both parties.</p>
+
+<h3>Article 8 — Conflicts of Interest; Non-Circumvention</h3>
+<p>8.1 The Partner shall disclose any material interest in any vendor, landowner, or counterparty proposed to the Company.</p>
+<p>8.2 The Partner shall not circumvent the Company in any transaction relating to the Project.</p>
+
+<h3>Article 9 — Confidentiality</h3>
+<p>9.1 Standard confidentiality obligations covering the Project's commercial terms, investor identities, and this Agreement itself. <span class="ph">[Standard clause — Yuta to draft]</span></p>
+
+<h3>Article 10 — Term and Termination</h3>
+<p>10.1 <span class="ph">[Term, termination for cause / convenience, notice periods — Yuta to draft; align with vesting/claw-back in Article 5.5]</span></p>
+
+<h3>Article 11 — Governing Law and Jurisdiction</h3>
+<p>11.1 This Agreement shall be governed by the laws of <span class="ph">[UAE / DIFC / Japan — TBD, Yuta to advise]</span>, and disputes submitted to <span class="ph">[forum TBD]</span>.</p>
+
+<h3>Schedules</h3>
+<p><b>Schedule A</b> — Phase milestones and deliverables (Setup / Construction / Opening), with deadlines and completion criteria. <span class="ph">[Drafter to propose candidate milestones from project experience]</span><br>
+<b>Schedule B</b> — Equity vesting schedule and claw-back mechanics. <span class="ph">[Drafter to propose]</span><br>
+<b>Schedule C</b> — Fee Progression Milestones (conditions for 20K → 30K → max 40K). <span class="ph">[Drafter to propose; management approves]</span></p>
+
+<div class="sig">
+  <div>For the Company<br><br>Name / Title / Date</div>
+  <div>The Partner — Waleed Alhudhud<br><br>Signature / Date</div>
+</div>
+</div>
+
+<h2>6. 進行フロー（全体像）</h2>
+<div class="card">
+<ol class="steps">
+  <li>バルラジ → ユウタさんに本パッケージを渡す（今ここ）</li>
+  <li>ユウタさんが日本語の正式契約書ドラフト + 質問リストを作成</li>
+  <li>バルラジが質問に回答 → 日本語版を確定</li>
+  <li>バルラジが英語版を作成 → 英語ネイティブがブラッシュアップ</li>
+  <li>経営陣（嶋田社長）が数字を最終確認（厳しくするか否かの微調整）</li>
+  <li>ワリード氏へオファーとして提示 → 交渉 → 締結</li>
+</ol>
+</div>
+
+<footer>AYUVA internal working document — prepared by Balraj, 2026-07-10.<br>Source: meeting transcript 2026-07-02 (Balraj × Teruo), filed at 09-Meeting-Notes.</footer>
+</div>
+</body>
+</html>
